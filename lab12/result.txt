@@ -1,0 +1,105 @@
+CREATE SCHEMA
+CREATE TABLE
+INSERT 0 100
+CREATE TABLE
+BEGIN
+            product_id            | qty 
+----------------------------------+-----
+ 06edb72f1e0c64b14c5b79353f7abea3 |   9
+(1 row)
+
+UPDATE 1
+ROLLBACK
+
+--- Scheduled A/B steps (psql tuples-only output) ---
+A0
+24112
+B0
+18972
+A1
+A_read_qty=10
+B1
+B_read_qty=10
+A2
+9
+B2
+9
+A3
+9
+A4
+10
+B3 blocked for at least 300 ms
+A5
+9
+B3
+9
+B4
+8
+A6
+8
+A7
+0
+B5 blocked for at least 300 ms
+A8
+B5
+A9
+10
+B6
+A10
+11
+A11
+10
+B6
+A12
+10
+A13
+demo_movement=-24112
+0
+B7
+A14
+0
+A15
+06edb72f1e0c64b14c5b79353f7abea3
+B8
+08574b074924071f4e201e151b152b4e
+A16 blocked for at least 300 ms
+A16
+B9
+06edb72f1e0c64b14c5b79353f7abea3
+A17
+B10
+A18
+10
+B11
+9
+A19
+SQLSTATE=40001
+A20
+9
+8
+A21
+06edb72f1e0c64b14c5b79353f7abea3|7|1
+08574b074924071f4e201e151b152b4e|10|0
+
+--- PostgreSQL errors ---
+ОШИБКА:  обнаружена взаимоблокировка
+DETAIL:  Процесс 24112 ожидает в режиме ShareLock блокировку "транзакция 17613"; заблокирован процессом 18972.
+Процесс 18972 ожидает в режиме ShareLock блокировку "транзакция 17612"; заблокирован процессом 24112.
+HINT:  Подробности запроса смотрите в протоколе сервера.
+CONTEXT:  при блокировке кортежа (0,49) в отношении "inventory12"
+ОШИБКА:  не удалось сериализовать доступ из-за параллельного изменения
+
+ОШИБКА:  ошибка синтаксиса (примерное положение: ":")
+LINE 2: VALUES (:demo_movement, '06edb72f1e0c64b14c5b79353f7abea3', ...
+                ^
+
+
+--- Phantom rerun: fixed passing demo_movement from A to B ---
+A0 PID: 30880
+B0 PID: 12324
+A13: demo_movement=-30880, count=0
+B7: committed movement
+A14: count=1; test movement deleted
+
+--- Original seed restored after automated runs ---
+06edb72f1e0c64b14c5b79353f7abea3|10|0

@@ -1,0 +1,76 @@
+BEGIN
+CREATE SCHEMA
+SET
+SELECT 1000163
+ANALYZE
+ total_rows | selected_rows 
+------------+---------------
+    1000163 |            15
+(1 row)
+
+                                                         QUERY PLAN                                                          
+-----------------------------------------------------------------------------------------------------------------------------
+ Gather  (cost=1000.00..15635.12 rows=1 width=20) (actual time=127.304..179.020 rows=15 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=2336 read=6048
+   ->  Parallel Seq Scan on geo_index_lab  (cost=0.00..14635.02 rows=1 width=20) (actual time=51.519..63.099 rows=5 loops=3)
+         Filter: ((geolocation_state = 'AC'::text) AND (geolocation_city = 'xapuri'::text))
+         Rows Removed by Filter: 333383
+         Buffers: shared hit=2336 read=6048
+ Planning:
+   Buffers: shared hit=17
+ Planning Time: 0.239 ms
+ Execution Time: 179.051 ms
+(12 rows)
+
+CREATE INDEX
+ANALYZE
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_lab13_state_city on geo_index_lab  (cost=0.42..8.45 rows=1 width=20) (actual time=0.205..0.231 rows=15 loops=1)
+   Index Cond: ((geolocation_state = 'AC'::text) AND (geolocation_city = 'xapuri'::text))
+   Buffers: shared hit=10 read=3
+ Planning:
+   Buffers: shared hit=23 read=1
+ Planning Time: 0.726 ms
+ Execution Time: 0.285 ms
+(7 rows)
+
+                                                             QUERY PLAN                                                             
+------------------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on geo_index_lab  (cost=0.07..23386.51 rows=1000163 width=20) (actual time=0.067..766.182 rows=1000163 loops=1)
+   Filter: (geolocation_state = ANY ('{AC,AL,AP,AM,BA,CE,DF,ES,GO,MA,MT,MS,MG,PA,PB,PR,PE,PI,RJ,RN,RS,RO,RR,SC,SP,SE,TO}'::text[]))
+   Buffers: shared hit=2720 read=5664
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.207 ms
+ Execution Time: 970.049 ms
+(7 rows)
+
+ btree_size 
+------------
+ 7256 kB
+(1 row)
+
+DROP INDEX
+CREATE INDEX
+ANALYZE
+                                                            QUERY PLAN                                                             
+-----------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_lab13_ac_city on geo_index_lab  (cost=0.28..8.29 rows=1 width=20) (actual time=0.117..0.139 rows=15 loops=1)
+   Index Cond: (geolocation_city = 'xapuri'::text)
+   Buffers: shared hit=10 read=2
+ Planning:
+   Buffers: shared hit=27 read=1
+ Planning Time: 26.624 ms
+ Execution Time: 0.172 ms
+(7 rows)
+
+ partial_size 
+--------------
+ 32 kB
+(1 row)
+
+DROP INDEX
+ROLLBACK

@@ -1,0 +1,93 @@
+   month    | order_count |  sales   | sales_change | share_pct 
+------------+-------------+----------+--------------+-----------
+ 2016-10-01 |           9 |  1154.67 |              |      2.03
+ 2017-01-01 |          18 |  4658.29 |      3503.62 |      3.40
+ 2017-02-01 |          27 |  3000.67 |     -1657.62 |      1.05
+ 2017-03-01 |          53 |  9971.98 |      6971.31 |      2.31
+ 2017-04-01 |          41 |  6577.33 |     -3394.65 |      1.59
+ 2017-05-01 |          87 | 19028.36 |     12451.03 |      3.25
+ 2017-06-01 |          79 | 11299.08 |     -7729.28 |      2.25
+ 2017-07-01 |          77 | 10576.97 |      -722.11 |      1.81
+ 2017-08-01 |          93 | 17330.04 |      6753.07 |      2.59
+ 2017-09-01 |          88 | 16457.69 |      -872.35 |      2.28
+ 2017-10-01 |         108 | 20197.74 |      3740.05 |      2.63
+ 2017-11-01 |         157 | 25076.24 |      4878.50 |      2.13
+ 2017-12-01 |         127 | 18604.18 |     -6472.06 |      2.15
+ 2018-01-01 |         146 | 20190.21 |      1586.03 |      1.82
+ 2018-02-01 |         149 | 21539.63 |      1349.42 |      2.18
+ 2018-03-01 |         146 | 23637.05 |      2097.42 |      2.05
+ 2018-04-01 |         136 | 22526.54 |     -1110.51 |      1.94
+ 2018-05-01 |         139 | 27869.24 |      5342.70 |      2.42
+ 2018-06-01 |         105 | 17381.31 |    -10487.93 |      1.70
+ 2018-07-01 |         115 | 29374.82 |     11993.51 |      2.77
+ 2018-08-01 |         120 | 21254.89 |     -8119.93 |      2.12
+(21 строка)
+
+ depth |           node_id           |                path                 |       node_name       
+-------+-----------------------------+-------------------------------------+-----------------------
+     0 | ST:GO                       | ST:GO                               | GO
+     1 | CT:GO:aguas lindas de goias | ST:GO / CT:GO:aguas lindas de goias | aguas lindas de goias
+     1 | CT:GO:anapolis              | ST:GO / CT:GO:anapolis              | anapolis
+     1 | CT:GO:aparecida de goiania  | ST:GO / CT:GO:aparecida de goiania  | aparecida de goiania
+     1 | CT:GO:caldas novas          | ST:GO / CT:GO:caldas novas          | caldas novas
+     1 | CT:GO:catalao               | ST:GO / CT:GO:catalao               | catalao
+     1 | CT:GO:formosa               | ST:GO / CT:GO:formosa               | formosa
+     1 | CT:GO:goianesia             | ST:GO / CT:GO:goianesia             | goianesia
+     1 | CT:GO:goiania               | ST:GO / CT:GO:goiania               | goiania
+     1 | CT:GO:inhumas               | ST:GO / CT:GO:inhumas               | inhumas
+     1 | CT:GO:itumbiara             | ST:GO / CT:GO:itumbiara             | itumbiara
+     1 | CT:GO:jatai                 | ST:GO / CT:GO:jatai                 | jatai
+     1 | CT:GO:luziania              | ST:GO / CT:GO:luziania              | luziania
+     1 | CT:GO:mineiros              | ST:GO / CT:GO:mineiros              | mineiros
+     1 | CT:GO:novo gama             | ST:GO / CT:GO:novo gama             | novo gama
+     1 | CT:GO:posse                 | ST:GO / CT:GO:posse                 | posse
+     1 | CT:GO:rio verde             | ST:GO / CT:GO:rio verde             | rio verde
+     1 | CT:GO:senador canedo        | ST:GO / CT:GO:senador canedo        | senador canedo
+     1 | CT:GO:trindade              | ST:GO / CT:GO:trindade              | trindade
+     1 | CT:GO:uruacu                | ST:GO / CT:GO:uruacu                | uruacu
+     1 | CT:GO:valparaiso de goias   | ST:GO / CT:GO:valparaiso de goias   | valparaiso de goias
+(21 строка)
+
+ depth |    node_id    |            path            | node_name 
+-------+---------------+----------------------------+-----------
+     0 | CT:GO:goiania | CT:GO:goiania              | goiania
+     1 | ST:GO         | CT:GO:goiania / ST:GO      | GO
+     2 | BR            | CT:GO:goiania / ST:GO / BR | Brazil
+(3 строки)
+
+ state_id | descendant_count 
+----------+------------------
+ ST:AC    |                8
+ ST:AL    |               20
+ ST:AM    |                5
+ ST:AP    |                6
+ ST:BA    |               20
+ ST:CE    |               20
+ ST:DF    |                6
+ ST:ES    |               20
+ ST:GO    |               20
+ ST:MA    |               20
+ ST:MG    |               20
+ ST:MS    |               20
+ ST:MT    |               20
+ ST:PA    |               20
+ ST:PB    |               20
+ ST:PE    |               20
+ ST:PI    |               20
+ ST:PR    |               20
+ ST:RJ    |               20
+ ST:RN    |               20
+ ST:RO    |               20
+ ST:RR    |                2
+ ST:RS    |               20
+ ST:SC    |               20
+ ST:SE    |               20
+ ST:SP    |               20
+ ST:TO    |               20
+(27 строк)
+
+   cycle_path    
+-----------------
+ BR / ST:GO / BR
+(1 строка)
+

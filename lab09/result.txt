@@ -1,0 +1,32 @@
+      table_name       |  column_name  | is_nullable |          data_type          
+-----------------------+---------------+-------------+-----------------------------
+ nf_transfer           | transfer_id   | NO          | bigint
+ nf_transfer           | source_wh     | NO          | text
+ nf_transfer           | dest_wh       | NO          | text
+ nf_transfer           | created_at    | NO          | timestamp without time zone
+ nf_transfer_item      | transfer_id   | NO          | bigint
+ nf_transfer_item      | product_id    | NO          | text
+ nf_transfer_item      | qty           | NO          | integer
+ nf_transfer_product   | product_id    | NO          | text
+ nf_transfer_product   | category_name | YES         | text
+ nf_transfer_warehouse | warehouse_id  | NO          | text
+ nf_transfer_warehouse | city          | NO          | text
+(11 строк)
+
+      table_name       | rows 
+-----------------------+------
+ nf_transfer           |    5
+ nf_transfer_item      |    5
+ nf_transfer_product   |    5
+ nf_transfer_warehouse |    5
+(4 строки)
+
+ transfer_id | source_wh | source_city | dest_wh |   dest_city    |            product_id            |  category_name  | qty |     created_at      
+-------------+-----------+-------------+---------+----------------+----------------------------------+-----------------+-----+---------------------
+        9001 | WH-001    | sao paulo   | WH-002  | sao paulo      | 00066f42aeeb9f3007548bb9d3f33c38 | perfumaria      |   2 | 2026-10-01 09:00:00
+        9001 | WH-001    | sao paulo   | WH-002  | sao paulo      | 00088930e925c41fd95ebfe695fd2655 | automotivo      |   4 | 2026-10-01 09:00:00
+        9001 | WH-001    | sao paulo   | WH-002  | sao paulo      | 0009406fd7479715e4bef61dd91f2462 | cama_mesa_banho |   6 | 2026-10-01 09:00:00
+        9002 | WH-002    | sao paulo   | WH-003  | rio de janeiro | 00066f42aeeb9f3007548bb9d3f33c38 | perfumaria      |   4 | 2026-10-02 10:30:00
+        9002 | WH-002    | sao paulo   | WH-003  | rio de janeiro | 00088930e925c41fd95ebfe695fd2655 | automotivo      |   8 | 2026-10-02 10:30:00
+(5 строк)
+

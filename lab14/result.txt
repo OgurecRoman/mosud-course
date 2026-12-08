@@ -1,0 +1,75 @@
+CREATE VIEW
+CREATE VIEW
+                                                                             QUERY PLAN                                                                             
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate  (cost=769319.38..782246.71 rows=99441 width=69) (actual time=10333.919..11033.360 rows=99441 loops=1)
+   Group Key: c.customer_id
+   Buffers: shared hit=1600 read=8242, temp read=8722 written=11304
+   ->  Gather Merge  (cost=769319.38..780755.09 rows=99441 width=69) (actual time=10333.902..10832.909 rows=99441 loops=1)
+         Workers Planned: 1
+         Workers Launched: 1
+         Buffers: shared hit=1600 read=8242, temp read=8722 written=11304
+         ->  Sort  (cost=768319.37..768567.97 rows=99441 width=69) (actual time=10030.558..10092.031 rows=49720 loops=2)
+               Sort Key: c.customer_id
+               Sort Method: external merge  Disk: 2848kB
+               Buffers: shared hit=1600 read=8242, temp read=8722 written=11304
+               Worker 0:  Sort Method: external merge  Disk: 3136kB
+               ->  Partial HashAggregate  (cost=650692.40..755983.99 rows=99441 width=69) (actual time=7642.338..7929.850 rows=49720 loops=2)
+                     Group Key: c.customer_id
+                     Planned Partitions: 4  Batches: 1  Memory Usage: 7185kB
+                     Buffers: shared hit=1592 read=8242, temp read=7974 written=10554
+                     Worker 0:  Batches: 5  Memory Usage: 7473kB  Disk Usage: 27608kB
+                     ->  Parallel Hash Left Join  (cost=19781.53..85169.88 rows=5933351 width=48) (actual time=288.176..3230.348 rows=7541866 loops=2)
+                           Hash Cond: (c.customer_zip_code_prefix = g.geolocation_zip_code_prefix)
+                           Buffers: shared hit=1592 read=8242, temp read=4704 written=4752
+                           ->  Parallel Seq Scan on customers c  (cost=0.00..2034.95 rows=58495 width=37) (actual time=0.066..15.182 rows=49720 loops=2)
+                                 Buffers: shared hit=1450
+                           ->  Parallel Hash  (cost=12537.35..12537.35 rows=416735 width=15) (actual time=194.988..194.989 rows=500082 loops=2)
+                                 Buckets: 262144  Batches: 8  Memory Usage: 8672kB
+                                 Buffers: shared hit=128 read=8242, temp written=3992
+                                 ->  Parallel Seq Scan on geolocation g  (cost=0.00..12537.35 rows=416735 width=15) (actual time=0.653..83.636 rows=500082 loops=2)
+                                       Buffers: shared hit=128 read=8242
+ Planning:
+   Buffers: shared hit=139
+ Planning Time: 5.024 ms
+ Execution Time: 11067.304 ms
+(31 rows)
+
+                                                                            QUERY PLAN                                                                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Hash Left Join  (cost=18747.22..21452.77 rows=105445 width=69) (actual time=456.983..614.113 rows=99441 loops=1)
+   Hash Cond: (c.customer_zip_code_prefix = g.geolocation_zip_code_prefix)
+   Buffers: shared hit=1642 read=8178
+   ->  Seq Scan on customers c  (cost=0.00..2444.41 rows=99441 width=37) (actual time=0.038..84.378 rows=99441 loops=1)
+         Buffers: shared hit=1450
+   ->  Hash  (cost=18592.46..18592.46 rows=12381 width=36) (actual time=456.871..457.256 rows=19015 loops=1)
+         Buckets: 32768 (originally 16384)  Batches: 1 (originally 1)  Memory Usage: 1169kB
+         Buffers: shared hit=192 read=8178
+         ->  Subquery Scan on g  (cost=18344.84..18592.46 rows=12381 width=36) (actual time=440.134..451.996 rows=19015 loops=1)
+               Buffers: shared hit=192 read=8178
+               ->  Finalize HashAggregate  (cost=18344.84..18468.65 rows=12381 width=36) (actual time=440.132..447.328 rows=19015 loops=1)
+                     Group Key: geolocation.geolocation_zip_code_prefix
+                     Batches: 1  Memory Usage: 2577kB
+                     Buffers: shared hit=192 read=8178
+                     ->  Gather  (cost=15621.02..18221.03 rows=24762 width=36) (actual time=344.272..395.303 rows=36147 loops=1)
+                           Workers Planned: 2
+                           Workers Launched: 2
+                           Buffers: shared hit=192 read=8178
+                           ->  Partial HashAggregate  (cost=14621.02..14744.83 rows=12381 width=36) (actual time=210.681..214.634 rows=12049 loops=3)
+                                 Group Key: geolocation.geolocation_zip_code_prefix
+                                 Batches: 1  Memory Usage: 1169kB
+                                 Buffers: shared hit=192 read=8178
+                                 Worker 0:  Batches: 1  Memory Usage: 2321kB
+                                 Worker 1:  Batches: 1  Memory Usage: 2065kB
+                                 ->  Parallel Seq Scan on geolocation  (cost=0.00..12537.35 rows=416735 width=15) (actual time=1.210..54.874 rows=333388 loops=3)
+                                       Filter: (geolocation_zip_code_prefix IS NOT NULL)
+                                       Buffers: shared hit=192 read=8178
+ Planning Time: 0.307 ms
+ Execution Time: 627.690 ms
+(29 rows)
+
+ original_rows | optimized_rows | original_minus_optimized | optimized_minus_original 
+---------------+----------------+--------------------------+--------------------------
+         99441 |          99441 |                        0 |                        0
+(1 row)
+

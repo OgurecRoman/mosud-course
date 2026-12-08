@@ -1,0 +1,54 @@
+   table_name   |       column_name        | is_nullable |          data_type          
+----------------+--------------------------+-------------+-----------------------------
+ inventory      | warehouse_id             | NO          | text
+ inventory      | product_id               | NO          | text
+ inventory      | qty_on_hand              | NO          | integer
+ inventory      | qty_reserved             | NO          | integer
+ transfer_items | transfer_id              | NO          | bigint
+ transfer_items | product_id               | NO          | text
+ transfer_items | qty                      | NO          | integer
+ transfers      | transfer_id              | NO          | bigint
+ transfers      | source_warehouse_id      | NO          | text
+ transfers      | destination_warehouse_id | NO          | text
+ transfers      | created_at               | NO          | timestamp without time zone
+ transfers      | status                   | NO          | text
+ warehouses     | warehouse_id             | NO          | text
+ warehouses     | warehouse_name           | NO          | text
+ warehouses     | city                     | NO          | text
+ warehouses     | state                    | NO          | character
+(16 строк)
+
+     table_name     |          constraint_name          | constraint_type 
+--------------------+-----------------------------------+-----------------
+ lab.warehouses     | ck_warehouses_state               | c
+ lab.warehouses     | pk_warehouses                     | p
+ lab.warehouses     | uq_warehouses_name_location       | u
+ lab.inventory      | ck_inventory_on_hand              | c
+ lab.inventory      | ck_inventory_reserved             | c
+ lab.inventory      | fk_inventory_product              | f
+ lab.inventory      | fk_inventory_warehouse            | f
+ lab.inventory      | pk_inventory                      | p
+ lab.transfers      | ck_transfers_different_warehouses | c
+ lab.transfers      | ck_transfers_status               | c
+ lab.transfers      | fk_transfers_destination          | f
+ lab.transfers      | fk_transfers_source               | f
+ lab.transfers      | pk_transfers                      | p
+ lab.transfer_items | ck_transfer_items_qty             | c
+ lab.transfer_items | fk_transfer_items_product         | f
+ lab.transfer_items | fk_transfer_items_transfer        | f
+ lab.transfer_items | pk_transfer_items                 | p
+(17 строк)
+
+   table_name   | rows 
+----------------+------
+ inventory      |    5
+ transfer_items |    5
+ transfers      |    5
+ warehouses     |    5
+(4 строки)
+
+ orphan_transfer_items 
+-----------------------
+                     0
+(1 строка)
+
